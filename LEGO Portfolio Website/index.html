@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JT Long | Creative Engineering Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base Variables - Tan Base with Vibrant Accents */
+        :root {
+            --bg-tan: #F3EBE1; 
+            --text-dark: #111111;
+            --text-muted: #555555;
+            --card-bg: #FFFFFF;
+            
+            /* Primary "Brick" Colors */
+            --lego-red: #E3000B;
+            --lego-blue: #0055BF;
+            --lego-yellow: #FFD500;
+            --lego-green: #237841;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; 
+        }
+
+        body {
+            background-color: var(--bg-tan);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            
+            /* Subtle LEGO Stud Pattern */
+            background-image: 
+                radial-gradient(circle at 18px 18px, rgba(255,255,255,0.6) 8%, transparent 10%),
+                radial-gradient(circle at 22px 22px, rgba(0,0,0,0.06) 8%, transparent 10%),
+                radial-gradient(circle at 20px 20px, var(--bg-tan) 8%, transparent 10%);
+            background-size: 40px 40px;
+        }
+
+        /* Hide custom cursor on mobile to prevent blocking touches */
+        @media (pointer: coarse) {
+            * { cursor: auto !important; }
+            .cursor-container { display: none !important; }
+        }
+
+        /* ==========================================
+           LIQUID GLASS CURSOR (SVG Gooey Filter)
+           ========================================== */
+        .cursor-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            filter: url(#goo); 
+            mix-blend-mode: difference;
+            transition: opacity 0.3s ease;
+        }
+
+        .cursor-dot {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--lego-red);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: background-color 0.3s ease;
+        }
+
+        .cursor-dot:nth-child(1) { width: 60px; height: 60px; }
+        .cursor-dot:nth-child(2) { width: 50px; height: 50px; }
+        .cursor-dot:nth-child(3) { width: 40px; height: 40px; }
+        .cursor-dot:nth-child(4) { width: 30px; height: 30px; }
+        .cursor-dot:nth-child(5) { width: 20px; height: 20px; }
+
+        .cursor-container.hover .cursor-dot {
+            background-color: var(--lego-yellow);
+        }
+        
+        .cursor-container.hidden {
+            opacity: 0;
+        }
+
+        /* Typography */
+        h2, h3 {
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        h2 { 
+            font-size: clamp(2rem, 5vw, 3rem); 
+            margin-bottom: 2rem; 
+            color: var(--text-dark);
+        }
+
+        h3 { 
+            font-size: 1.5rem; 
+            margin-bottom: 0.5rem; 
+            letter-spacing: -0.5px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--lego-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* =========================================
+           FULLSCREEN INTERACTIVE HERO SECTION
+           ========================================= */
+        .hero {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background-color: #FFFFFF;
+            overflow: visible; 
+        }
+
+        /* Layer 1: Blueprint Grid Overlay */
+        .blueprint-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 85, 191, 0.08) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(0, 85, 191, 0.08) 2px, transparent 2px),
+                linear-gradient(rgba(0, 85, 191, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 85, 191, 0.04) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            background-position: -2px -2px, -2px -2px, -1px -1px, -1px -1px;
+            z-index: 1; 
+            pointer-events: none;
+            mask-image: radial-gradient(circle at 25% 55%, transparent 20%, black 55%);
+            -webkit-mask-image: radial-gradient(circle at 25% 55%, transparent 20%, black 55%);
+        }
+
+        /* Layer 2: Full Headshot Avatar */
+        .hero-image-container {
+            position: absolute;
+            bottom: 0; 
+            left: 0;
+            height: 100vh; 
+            width: 55vw; 
+            image-rendering: high-quality;
+            image-rendering: -webkit-optimize-contrast;
+            z-index: 3;
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            touch-action: none; 
+        }
+
+        .hero-bg-base {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            object-position: center bottom; 
+            pointer-events: none;
+        }
+
+        .hero-bg-helmet {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center bottom;
+            z-index: 4;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-out; 
+        }
+
+        .hero-bg-helmet.active {
+            opacity: 1;
+        }
+
+        /* Layer 3: Text Block (Name + Intro + Button) */
+        .hero-text-block {
+            position: absolute;
+            right: 5%;
+            top: 50%; 
+            transform: translateY(-50%);
+            z-index: 4; 
+            pointer-events: none; 
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            width: 90vw;
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-family: 'Nunito', sans-serif;
+            font-size: clamp(3.5rem, 7.5vw, 8.5rem); 
+            font-weight: 900;
+            color: var(--text-dark);
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            text-shadow: 5px 5px 0px var(--lego-blue), 10px 10px 0px rgba(0,0,0,0.05);
+            white-space: nowrap; 
+        }
+
+        .hero-intro {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.9);
+        }
+
+        /* 3D Tactile Resume Button */
+        .brick-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            background-color: var(--lego-yellow);
+            color: var(--text-dark) !important;
+            padding: 1rem 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            text-decoration: none;
+            box-shadow: 0 6px 0 #D4B000, 0 10px 15px rgba(0,0,0,0.1);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            pointer-events: auto; 
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+        }
+
+        .brick-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 #D4B000, 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Smooth gradient fade into the tan section below */
+        .hero-fade {
+            position: absolute;
+            bottom: -25vh; 
+            left: 0;
+            width: 100%;
+            height: 25vh; 
+            background: linear-gradient(to bottom, #FFFFFF 0%, rgba(255,255,255,0) 100%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================
+           MASTER BUILDER METHODOLOGY SECTION
+           ========================================== */
+        .methodology-section {
+            background-color: var(--lego-blue);
+            color: #FFFFFF;
+            padding: 6rem 0;
+            margin-top: 10rem; 
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 10;
+            box-shadow: inset 0 10px 20px rgba(0,0,0,0.1), inset 0 -10px 20px rgba(0,0,0,0.1);
+        }
+
+        .methodology-section h2 {
+            color: #FFFFFF;
+            border-bottom: 4px solid var(--lego-yellow);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .method-item h3 {
+            color: var(--lego-yellow);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .method-item h3::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: var(--lego-red);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .method-item p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Project Grid */
+        section.content-section {
+            padding: 4rem 0 6rem 0;
+            position: relative;
+            z-index: 10; 
+        }
+
+        /* Reverted Grid to preserve natural, wider card proportions */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 3rem;
+        }
+
+        /* "Brick" Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 0; 
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.2, 1, 0.2, 1), box-shadow 0.4s ease;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:nth-child(4n+1):hover { box-shadow: 15px 15px 0px var(--lego-red); transform: translate(-5px, -5px); }
+        .card:nth-child(4n+2):hover { box-shadow: 15px 15px 0px var(--lego-blue); transform: translate(-5px, -5px); }
+        .card:nth-child(4n+3):hover { box-shadow: 15px 15px 0px var(--lego-yellow); transform: translate(-5px, -5px); }
+        .card:nth-child(4n+4):hover { box-shadow: 15px 15px 0px var(--lego-green); transform: translate(-5px, -5px); }
+
+        /* Full Width Card Modification for the F1 Car */
+        .card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .side-by-side-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Image Display - Fits image naturally without tall distortion */
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain; 
+            background-color: transparent;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.03);
+        }
+
+        /* F1 Specific Images to be slightly taller */
+        .f1-img {
+            height: 350px;
+        }
+
+        .citation-text {
+            display: block;
+            text-align: right;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            flex-grow: 1;
+        }
+
+        /* Tags */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: var(--text-dark);
+            color: #fff;
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-block {
+            padding: 3rem 2rem;
+            text-align: center;
+            background-color: var(--card-bg);
+            border-top: 8px solid var(--text-dark);
+            transition: transform 0.3s ease;
+            height: 100%;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.05);
+        }
+
+        .stat-block:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-block:nth-child(1) { border-color: var(--lego-blue); }
+        .stat-block:nth-child(2) { border-color: var(--lego-red); }
+        .stat-block:nth-child(3) { border-color: var(--lego-yellow); }
+        .stat-block:nth-child(4) { border-color: var(--lego-green); }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 2px solid rgba(0,0,0,0.1);
+            margin-top: 4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hero-image-container { 
+                width: 100vw; 
+                height: 65vh; 
+            }
+            .hero-text-block { 
+                top: 12%; 
+                right: 50%;
+                transform: translateX(50%);
+                align-items: center;
+                text-align: center;
+            }
+            .hero-title { font-size: clamp(3.5rem, 15vw, 6rem); }
+            .blueprint-bg {
+                mask-image: radial-gradient(circle at 50% 60%, transparent 20%, black 50%);
+                -webkit-mask-image: radial-gradient(circle at 50% 60%, transparent 20%, black 50%);
+            }
+            .methodology-section { margin-top: 6rem; padding: 4rem 0; }
+            .side-by-side-images { grid-template-columns: 1fr; }
+            .f1-img { height: auto; max-height: 300px; }
+            .card.full-width { grid-column: span 1; } 
+        }
+    </style>
+</head>
+<body>
+
+    <svg style="width: 0; height: 0; position: absolute;">
+        <filter id="goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -10" result="goo" />
+            <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+    </svg>
+
+    <div class="cursor-container" id="cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-dot"></div>
+        <div class="cursor-dot"></div>
+        <div class="cursor-dot"></div>
+        <div class="cursor-dot"></div>
+    </div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#lego-builds" class="hoverable">Real LEGO Builds</a></li>
+            <li><a href="#engineering" class="hoverable">Creative Engineering</a></li>
+            <li><a href="#impact" class="hoverable">Impact</a></li>
+        </ul>
+    </nav>
+
+    <section id="about" class="hero">
+        
+        <div class="blueprint-bg"></div>
+
+        <div class="hero-image-container" id="heroImageContainer">
+            <img src="LEGOme.jpg" alt="JT Long Base" class="hero-bg-base">
+            
+            <svg class="hero-bg-helmet" id="heroHelmetSvg" width="100%" height="100%">
+                <defs>
+                    <filter id="goo-mask" color-interpolation-filters="sRGB">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blur" />
+                        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 40 -20" result="goo" />
+                    </filter>
+                    
+                    <mask id="helmet-mask">
+                        <rect width="100%" height="100%" fill="black" />
+                        <g filter="url(#goo-mask)">
+                            <circle class="mask-dot" cx="-1000" cy="-1000" r="280" fill="white" />
+                            <circle class="mask-dot" cx="-1000" cy="-1000" r="240" fill="white" />
+                            <circle class="mask-dot" cx="-1000" cy="-1000" r="200" fill="white" />
+                            <circle class="mask-dot" cx="-1000" cy="-1000" r="160" fill="white" />
+                            <circle class="mask-dot" cx="-1000" cy="-1000" r="120" fill="white" />
+                        </g>
+                    </mask>
+                </defs>
+                <image href="LEGOmehelmet.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" mask="url(#helmet-mask)" />
+            </svg>
+        </div>
+
+        <div class="hero-text-block">
+            <div class="hero-title">JT LONG</div>
+            <div class="hero-intro">A Master Builder who also happens to be an engineer. Blending technical rigor with imaginative design.</div>
+            
+            <a href="Joseph Long Resume Technician 2026.pdf" target="_blank" class="brick-btn hoverable">View Building Instructions (Resume)</a>
+        </div>
+        
+        <div class="hero-fade"></div>
+    </section>
+
+    <section id="methodology" class="methodology-section reveal">
+        <div class="container">
+            <h2>Master Builder Methodology</h2>
+            <div class="method-grid">
+                
+                <div class="method-item">
+                    <h3>01. System Math & Scale</h3>
+                    <p>Understanding the exact mathematical relationships between System bricks and Technic geometry to create seamless, structurally sound transitions in any custom build.</p>
+                </div>
+
+                <div class="method-item">
+                    <h3>02. Advanced NPU</h3>
+                    <p>Nice Part Usage: The ability to see beyond the intended purpose of a brick—like utilizing minifigure accessories to solve complex aerodynamic angles on a 1:1 scale model.</p>
+                </div>
+
+                <div class="method-item">
+                    <h3>03. The "Legal" Limit</h3>
+                    <p>Engineering robust connections that push aesthetic and geometrical boundaries without ever resorting to "illegal" techniques that stress the ABS plastic tolerances.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <section id="lego-builds" class="content-section" style="padding-top: 0;">
+            <h2 class="reveal">Real LEGO Builds</h2>
+            <p class="reveal" style="margin-bottom: 3rem; color: var(--text-muted); font-weight: 500; max-width: 750px; font-size: 1.15rem;">
+                Precision in small details and creativity where it counts. Here is a showcase of my custom structural models, emphasizing scale accuracy, mechanical integration, and creative part usage.
+            </p>
+            
+            <div class="grid">
+                
+                <div class="card full-width reveal hoverable">
+                    <div class="side-by-side-images">
+                        <div>
+                            <img src="AMR26 Lego.jpg" alt="AMR26 LEGO Build" class="card-img f1-img">
+                        </div>
+                        <div>
+                            <img src="AMR26 Real.webp" alt="AMR26 Real Car Reference" class="card-img f1-img">
+                            <span class="citation-text">Reference image credit: Raceteq</span>
+                        </div>
+                    </div>
+                    <h3>AMR26 Formula 1</h3>
+                    <p>Achieving 1:1 accuracy in a Speed Champions style F1 vehicle utilizing exactly 259 parts. This model pushes the boundaries of small-scale geometry to capture the aggressive aerodynamic profile and complex floor elements of its real-world counterpart, notably highlighted by the creative use of a minifigure cleaver to perfectly replicate the rear shark-fin.</p>
+                    <div class="tags">
+                        <span class="tag">1:1 Accuracy</span>
+                        <span class="tag">Aerodynamic Geometry</span>
+                        <span class="tag">Creative NPU</span>
+                    </div>
+                </div>
+
+                <div class="card reveal hoverable">
+                    <img src="Cybertruck Chassis.jpg" alt="Cybertruck Chassis" class="card-img">
+                    <h3>Cybertruck Chassis</h3>
+                    <p>Incorporating hand-of-god steering and a fully functional suspension system into a compact, eight-stud wide vehicle footprint. This build serves as a masterclass in high-density mechanical packaging and structural integrity.</p>
+                    <div class="tags">
+                        <span class="tag">Mechanical Packaging</span>
+                        <span class="tag">Functional Suspension</span>
+                    </div>
+                </div>
+
+                <div class="card reveal hoverable">
+                    <img src="VCARB.jpg" alt="VCARB03 Formula 1" class="card-img">
+                    <h3>VCARB03 Formula 1</h3>
+                    <p>Focused on extreme attention to livery accuracy and intricate detailing, this model recreates the striking VCARB03 aesthetic entirely through pure brick-built color blocking, capturing the real-world sponsor lines without the reliance on a single sticker or decal.</p>
+                    <div class="tags">
+                        <span class="tag">Livery Accuracy</span>
+                        <span class="tag">Stickerless Design</span>
+                    </div>
+                </div>
+
+                <div class="card reveal hoverable">
+                    <img src="GoKart.jpg" alt="Go-Kart Build" class="card-img">
+                    <h3>Grassroots Go-Kart</h3>
+                    <p>Designed as an exclusive, physically robust gift for the sponsors of Downshift Racing and Renewables, my non-profit focused on sustainability in grassroots motorsports. Built to be handled and displayed proudly.</p>
+                    <div class="tags">
+                        <span class="tag">Structural Durability</span>
+                        <span class="tag">Sponsor Relations</span>
+                    </div>
+                </div>
+
+                <div class="card reveal hoverable">
+                    <img src="Lundgaard.jpg" alt="Lundgaard Indycar" class="card-img">
+                    <h3>Lundgaard Indycar</h3>
+                    <p>Driven by a deep passion for Indycar racing, this highly accurate model was custom-designed for Daniel Lundgaard—brother to Danish Indycar driver Christian Lundgaard—as a personalized gift for the driver himself.</p>
+                    <div class="tags">
+                        <span class="tag">Scale Accuracy</span>
+                        <span class="tag">Motorsport Design</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="engineering" class="content-section" style="padding-top: 2rem;">
+            <h2 class="reveal">Creativity in Engineering</h2>
+            <p class="reveal" style="margin-bottom: 3rem; color: var(--text-muted); font-weight: 500; max-width: 750px; font-size: 1.15rem;">
+                I approach high-stakes electrical and mechanical engineering the exact same way I approach a pile of bricks: analyzing the system, snapping modular solutions together, and iterating until the build is structurally flawless.
+            </p>
+            
+            <div class="grid">
+                
+                <div class="card reveal hoverable">
+                    <img src="Robotics.jpg" alt="150lb Modular Robot Build" class="card-img">
+                    <h3>Modular Robotics Architecture</h3>
+                    <p>Led a multi-disciplinary team to construct a highly robust 150-pound multi-faceted robot. As Captain, I designed a brand-new complex star topology electrical system specifically engineered for rapid, modular field repairs, allowing for sub-2-minute hot-swaps of subcomponents.</p>
+                    <div class="tags">
+                        <span class="tag">Structural Builds</span>
+                        <span class="tag">Modular Logic</span>
+                        <span class="tag">Team Leadership</span>
+                    </div>
+                </div>
+
+                <div class="card reveal hoverable">
+                    <img src="BMI Reference.jpg" alt="STARSET Wearable Tech" class="card-img">
+                    <h3>Creative Stage Wearables</h3>
+                    <p>Designed and prototyped an ultra-low-profile wearable LED interface for professional stage performers, achieving a footprint of less than 1mm in thickness. Successful iterative development resulted in 100% uptime during rigorous exposure.</p>
+                    <div class="tags">
+                        <span class="tag">Creative Tech</span>
+                        <span class="tag">Rapid Prototyping</span>
+                        <span class="tag">PCB Design</span>
+                    </div>
+                </div>
+
+                <div class="card reveal hoverable">
+                    <img src="BSPD References.jpg" alt="FSAE Circuit Prototyping" class="card-img">
+                    <h3>Safety System Prototyping</h3>
+                    <p>Tasked to design a rules-compliant safety shutdown circuit that could reliably cease vehicle operations. Built a proprietary secondary testing board designed to emulate incoming brake & throttle inputs. Optimized for serviceability during competition.</p>
+                    <div class="tags">
+                        <span class="tag">Iterative Testing</span>
+                        <span class="tag">Hardware Logic</span>
+                        <span class="tag">Safety Systems</span>
+                    </div>
+                </div>
+
+                <div class="card reveal hoverable">
+                    <img src="DRR Pipeline.png" alt="Sustainability & Upcycling" class="card-img">
+                    <h3>Material Lifecycle Architecture</h3>
+                    <p>Founder of an organization to create a circular environment that allows for these materials to be upcycled/recycled. I developed technical inspection workflows utilizing NDT (Non-Destructive Testing) and dimensional validation to certify parts.</p>
+                    <div class="tags">
+                        <span class="tag">Sustainability</span>
+                        <span class="tag">Creative Logistics</span>
+                        <span class="tag">Validation</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="impact" class="content-section" style="padding-top: 2rem;">
+            <h2 class="reveal">Building By The Numbers</h2>
+            <div class="stats-grid">
+                
+                <div class="stat-block reveal hoverable">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Custom Models</div>
+                    <div class="stat-desc">Designed, engineered, and delivered highly detailed commissioned builds for private clients and organizations.</div>
+                </div>
+
+                <div class="stat-block reveal hoverable">
+                    <div class="stat-number">Age 4</div>
+                    <div class="stat-label">Lifelong Builder</div>
+                    <div class="stat-desc">Started snapping bricks together at four years old, translating a lifelong hobby into professional mechanical design.</div>
+                </div>
+
+                <div class="stat-block reveal hoverable">
+                    <div class="stat-number">360°</div>
+                    <div class="stat-label">NPU Vision</div>
+                    <div class="stat-desc">Approaching every element from all angles to find highly unconventional, legal uses for specialized bricks.</div>
+                </div>
+
+                <div class="stat-block reveal hoverable">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Passion & Drive</div>
+                    <div class="stat-desc">Unwavering dedication to the art, science, and endless problem-solving possibilities of the LEGO System.</div>
+                </div>
+
+            </div>
+        </section>
+
+    </div> <footer>
+        <p>Designed and Built by JT Long</p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // ==========================================
+        // LIQUID GLASS TRAILING CURSOR & HELMET MASK
+        // ==========================================
+        const cursorContainer = document.getElementById('cursor');
+        const dots = Array.from(document.querySelectorAll('.cursor-dot'));
+        const maskDots = Array.from(document.querySelectorAll('.mask-dot'));
+        const hoverables = document.querySelectorAll('.hoverable, a');
+        
+        const heroImageContainer = document.getElementById('heroImageContainer');
+        const heroHelmetSvg = document.getElementById('heroHelmetSvg');
+        
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        
+        let dotPositions = dots.map(() => ({ x: mouseX, y: mouseY }));
+
+        // Desktop Mouse Tracking
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Mobile Touch Tracking for the interactive helmet reveal
+        heroImageContainer.addEventListener('touchmove', (e) => {
+            cursorContainer.classList.add('hidden');
+            heroHelmetSvg.classList.add('active');
+            
+            const touch = e.touches[0];
+            mouseX = touch.clientX;
+            mouseY = touch.clientY;
+            
+            e.preventDefault(); 
+        }, { passive: false });
+
+        heroImageContainer.addEventListener('touchstart', (e) => {
+            heroHelmetSvg.classList.add('active');
+            const touch = e.touches[0];
+            mouseX = touch.clientX;
+            mouseY = touch.clientY;
+        }, { passive: true });
+
+        heroImageContainer.addEventListener('touchend', () => {
+            heroHelmetSvg.classList.remove('active');
+        });
+
+        function animateGooCursor() {
+            dotPositions[0].x += (mouseX - dotPositions[0].x) * 0.15;
+            dotPositions[0].y += (mouseY - dotPositions[0].y) * 0.15;
+
+            for(let i = 1; i < dots.length; i++) {
+                dotPositions[i].x += (dotPositions[i-1].x - dotPositions[i].x) * 0.10;
+                dotPositions[i].y += (dotPositions[i-1].y - dotPositions[i].y) * 0.10;
+            }
+            
+            for(let i = 0; i < dots.length; i++) {
+                dots[i].style.transform = `translate(calc(${dotPositions[i].x}px - 50%), calc(${dotPositions[i].y}px - 50%))`;
+            }
+
+            const rect = heroImageContainer.getBoundingClientRect();
+            for(let i = 0; i < maskDots.length; i++) {
+                maskDots[i].setAttribute('cx', dotPositions[i].x - rect.left);
+                maskDots[i].setAttribute('cy', dotPositions[i].y - rect.top);
+            }
+            
+            requestAnimationFrame(animateGooCursor);
+        }
+        animateGooCursor();
+
+        hoverables.forEach(elem => {
+            elem.addEventListener('mouseenter', () => cursorContainer.classList.add('hover'));
+            elem.addEventListener('mouseleave', () => cursorContainer.classList.remove('hover'));
+        });
+
+        // Desktop Hover toggles
+        heroImageContainer.addEventListener('mouseenter', () => {
+            cursorContainer.classList.add('hidden');
+            heroHelmetSvg.classList.add('active');
+        });
+
+        heroImageContainer.addEventListener('mouseleave', () => {
+            cursorContainer.classList.remove('hidden');
+            heroHelmetSvg.classList.remove('active');
+        });
+
+        // ==========================================
+        // SCROLL REVEAL ANIMATION
+        // ==========================================
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15, 
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
